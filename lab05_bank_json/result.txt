@@ -1,0 +1,49 @@
+=== терминал сервера ===
+Bank server on port 9092, initial balance: 100
+client ('127.0.0.1', 54326)
+request: {'action': 'balance'}
+response: {"ok": true, "balance": 100}
+connection closed
+
+client ('127.0.0.1', 54327)
+request: {'action': 'deposit', 'amount': 50}
+response: {"ok": true, "balance": 150}
+connection closed
+
+client ('127.0.0.1', 54328)
+request: {'action': 'withdraw', 'amount': 30}
+response: {"ok": true, "balance": 120}
+connection closed
+
+client ('127.0.0.1', 54329)
+request: {'action': 'withdraw', 'amount': 200}
+response: {"ok": false, "error": "insufficient funds", "balance": 120}
+connection closed
+
+=== терминал клиента (последовательно) ===
+# Первый клиент:
+Action (balance / deposit / withdraw): balance
+Sending request: {'action': 'balance'}
+Received response: {'ok': True, 'balance': 100}
+Success! Current balance: 100
+
+# Второй клиент:
+Action (balance / deposit / withdraw): deposit
+Amount: 50
+Sending request: {'action': 'deposit', 'amount': 50}
+Received response: {'ok': True, 'balance': 150}
+Success! Current balance: 150
+
+# Третий клиент:
+Action (balance / deposit / withdraw): withdraw
+Amount: 30
+Sending request: {'action': 'withdraw', 'amount': 30}
+Received response: {'ok': True, 'balance': 120}
+Success! Current balance: 120
+
+# Четвертый клиент:
+Action (balance / deposit / withdraw): withdraw
+Amount: 200
+Sending request: {'action': 'withdraw', 'amount': 200}
+Received response: {'ok': False, 'error': 'insufficient funds', 'balance': 120}
+Error: insufficient funds

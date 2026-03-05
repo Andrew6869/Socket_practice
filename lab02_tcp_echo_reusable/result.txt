@@ -1,0 +1,20 @@
+=== терминал сервера ===
+server is listening
+new client accepted ('127.0.0.1', 54322)
+received hello
+received 1232
+received www
+received bargo
+received exit
+client left, waiting for nex
+
+=== терминал клиента ===
+message (exit to quit): hello
+echo hello
+message (exit to quit): 1232
+echo 1232
+message (exit to quit): www
+echo www
+message (exit to quit): bargo
+echo bargo 
+message (exit to quit): exit

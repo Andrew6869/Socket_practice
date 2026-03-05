@@ -1,0 +1,13 @@
+=== PICKLE: терминал сервера ===
+Pickle server listening on port 9090
+client connected ('127.0.0.1', 54324)
+
+=== PICKLE: терминал клиента ===
+echo: {'name': 'alice', 'n': 42, 'scores': [10, 20, 30]}
+
+=== UDP: терминал сервера ===
+UDP server listening on port 9091
+received from ('127.0.0.1', 54325): hello udp
+
+=== UDP: терминал клиента ===
+echo: hello udp
